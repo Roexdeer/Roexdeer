@@ -2,44 +2,99 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Zaproszenie</title>
+<title>Zaproszenie Walentynkowe</title>
 <style>
 body {
   text-align: center;
-  font-family: Arial;
-  margin-top: 100px;
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
   background-color: #ffe6f0;
 }
+
 button {
   padding: 15px 30px;
   font-size: 18px;
   margin: 20px;
   cursor: pointer;
 }
+
+.menu {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+.menu h2 {
+  margin-bottom: 5px;
+}
+
+.menu hr {
+  width: 200px;
+  margin: 10px auto;
+  border: 1px solid #000;
+}
 </style>
 </head>
 <body>
 
-<h1>Czy pójdziesz ze mną na randkę? ❤️</h1>
+<h1>Czy pójdziesz ze mną na walentynkową randkę? ❤️</h1>
 
 <button onclick="tak()">Tak</button>
-<button onclick="nie()">Nie</button>
+<button id="nieBtn" onclick="nie()">Nie</button>
 
 <script>
+let licznik = 0;
+
 function tak(){
   document.body.innerHTML = `
-  <h1>Wspaniale! 🎉</h1>
-  <h2>Zapraszam do ekskluzywnej restauracji</h2>
-  <h2>„La Patelnia Amore”</h2>
-  <p>Otwarcie tylko dziś o 18:00</p>
-  <p>Lokalizacja: (tu wpisz wasz adres)</p>
+    <h1>Wspaniale! 🎉</h1>
+    <h2>Zapraszam do ekskluzywnej restauracji ✨La Pussina✨ na 3-daniowy kursik</h2>
+    <p>Otwarcie tylko 14.02.2026 o 18:00</p>
+    <p>Lokalizacja: Nasze mieszkanko</p>
+
+    <div class="menu">
+      <h2>Menu</h2>
+      <hr>
+      <p><b>Starter:</b> Bruschetta z pomidorami i bazylią</p>
+      <p><b>Main:</b> Ragu ala Bolognese with homemade pasta</p>
+      <p><b>Dessert:</b> Lava Cake</p>
+    </div>
   `;
+
+  // Serduszka
+  for(let i=0; i<30; i++){
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    heart.style.fontSize = (10 + Math.random()*20) + "px";
+    heart.style.pointerEvents = "none";
+    heart.style.transition = "all 3s linear";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.style.top = "-50px";
+      heart.style.opacity = 0;
+    }, 50);
+
+    setTimeout(() => heart.remove(), 3050);
+  }
 }
 
 function nie(){
-  alert("Wybierz prawidłową odpowiedź 😌");
+  licznik++;
+  if(licznik == 1){ alert("Czy na pewno dobrze kliknąłeś? 😏"); }
+  else if(licznik == 2){ alert("To chyba pomyłka... spróbuj jeszcze raz 😉"); }
+  else if(licznik == 3){ alert("System wykrył błąd użytkownika 🤨"); }
+  else if(licznik == 4){ alert("Ostatnie ostrzeżenie... wybierz mądrze 😌"); }
+  else if(licznik >= 5){ 
+    document.getElementById("nieBtn").style.display = "none"; 
+    // brak alertu przy 5 kliknięciu
+  }
 }
 </script>
 
 </body>
 </html>
+
