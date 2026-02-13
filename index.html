@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Zaproszenie</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 100px;
+  background-color: #ffe6f0;
+}
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Czy pójdziesz ze mną na randkę? ❤️</h1>
+
+<button onclick="tak()">Tak</button>
+<button onclick="nie()">Nie</button>
+
+<script>
+function tak(){
+  document.body.innerHTML = `
+  <h1>Wspaniale! 🎉</h1>
+  <h2>Zapraszam do ekskluzywnej restauracji</h2>
+  <h2>„La Patelnia Amore”</h2>
+  <p>Otwarcie tylko dziś o 18:00</p>
+  <p>Lokalizacja: (tu wpisz wasz adres)</p>
+  `;
+}
+
+function nie(){
+  alert("Wybierz prawidłową odpowiedź 😌");
+}
+</script>
+
+</body>
+</html>
